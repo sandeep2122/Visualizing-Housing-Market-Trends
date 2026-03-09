@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="info-box">
+    <h3>📊 What is a Dashboard?</h3>
+    <p>A dashboard is a graphical user interface (GUI) that displays information and data in an organized, easy-to-read format. Dashboards are often used to provide real-time monitoring and analysis of data and are typically designed for a specific purpose or use case. They track key performance indicators (KPIs), monitor performance metrics, and display data in the form of charts, graphs, and tables.</p>
+</div>
+
+<div class="card">
+    <h2>Patna Housing Market Dashboard</h2>
+    <p>Below is the static representation of the Tableau dashboard displaying all metrics for the Patna housing market. You can embed the live interactive Tableau Dashboard using the Tableau JS API placeholder.</p>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start;">
+        <div>
+            <h4>KPIs & Overview</h4>
+            <p>Count of Transformed Housing Data, Average Sale Prices (₹), Area of House from Basement (in Sqft).</p>
+            <img src="{{ url_for('static', filename='images/scenario1_overview.png') }}" class="chart-img" alt="Overview KPIs">
+        </div>
+        
+        <div>
+            <h4>Sales Timeline</h4>
+            <p>Total Sales by Years Since Renovation</p>
+            <img src="{{ url_for('static', filename='images/scenario2_sales_by_renovation.png') }}" class="chart-img" alt="Sales by Renovation">
+        </div>
+
+        <div>
+            <h4>Age vs Renovation</h4>
+            <p>Distribution of House Age by Renovation Status</p>
+            <img src="{{ url_for('static', filename='images/scenario3_age_renovation_pie.png') }}" class="chart-img" alt="Age and Renovation">
+        </div>
+
+        <div>
+            <h4>Features Distribution</h4>
+            <p>House Age Distribution by Number of Bathrooms, Bedrooms (BHK), and Floors</p>
+            <img src="{{ url_for('static', filename='images/scenario4_age_by_features.png') }}" class="chart-img" alt="Age by Features">
+        </div>
+    </div>
+</div>
+{% endblock %}

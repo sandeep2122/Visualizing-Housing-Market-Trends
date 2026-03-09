@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Performance Testing{% endblock %}
+
+{% block content %}
+<div class="info-box">
+    <h3>⚡ Performance Testing Analytics</h3>
+    <p>Performance testing involves assessing the volume of data rendered from the database, the impact of data filters on system responsiveness, and the complexity introduced by the number of visualizations. Optimizing these factors ensures the dashboard operates efficiently, providing timely and reliable insights for the Patna housing market.</p>
+</div>
+
+<div class="card">
+    <h2>System Optimizations for Tableau</h2>
+    
+    <h3>1. Amount of Data Loaded</h3>
+    <p><strong>Definition:</strong> Refers to the quantity or volume of data that has been imported, retrieved, or loaded into a system, software application, database, or any other data storage environment. It's a measure of how much data has been successfully processed and made available for analysis.</p>
+    <p><strong>Project Impact:</strong> We utilized Python (<code>data_transformation.py</code>) to pre-aggregate complex metrics (e.g., <code>house_age</code> instead of dynamic calculations, and categorized text loops) offline before the CSV is imported into Tableau. This reduces the <em>Amount of Data Loaded</em> into Tableau's in-memory calculation engine, speeding up load times significantly for the Patna dataset.</p>
+    
+    <hr>
+
+    <h3>2. Utilization of Filters</h3>
+    <p><strong>Definition:</strong> Refers to the application or use of filters within a system, software application, or data processing pipeline to selectively extract, manipulate, or analyze data based on specified criteria or conditions.</p>
+    <p><strong>Project Impact:</strong> We created pre-calculated buckets: <code>age_group</code> and <code>price_category</code> (in ₹ Lakhs/Crore). In Tableau, setting these columns as native Filters runs exponentially faster than filtering on raw numbers dynamically. The <em>Utilization of Filters</em> based on prepared categories ensures high dashboard responsiveness when filtering by Patna localities and price ranges.</p>
+
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Storyboard{% endblock %}
+
+{% block content %}
+<div class="info-box">
+    <h3>📖 What is a Storyboard?</h3>
+    <p>A storyboard is a visual representation of a sequence of events, typically used in multimedia projects such as films, animations, advertisements, or presentations. It consists of a series of drawings or images arranged in a sequence, often accompanied by annotations or descriptions, to outline the flow of the story or concept.</p>
+</div>
+
+<div class="card">
+    <h2>Data Story: Patna Market Dynamics</h2>
+    
+    <div style="margin-bottom: 3rem;">
+        <h4>Story Point 1: The Overall Market Size</h4>
+        <p>First, we evaluate the scale of Patna's housing inventory. The data reveals the total unit count across localities like Boring Road, Kankarbagh, and Patliputra Colony, the average sale price in INR, and basic property sizing metrics.</p>
+        <img src="{{ url_for('static', filename='images/scenario1_overview.png') }}" class="chart-img" style="max-width: 800px;">
+    </div>
+
+    <div style="margin-bottom: 3rem;">
+        <h4>Story Point 2: The Value of Renovations over Time</h4>
+        <p>Next, we track how sales fluctuate based on the recency of renovations in Patna properties. Notice that homes renovated more recently capture a significant proportion of the high-value sales tiers.</p>
+        <img src="{{ url_for('static', filename='images/scenario2_sales_by_renovation.png') }}" class="chart-img" style="max-width: 800px;">
+    </div>
+
+    <div style="margin-bottom: 3rem;">
+        <h4>Story Point 3: The Age vs Renovation Relationship</h4>
+        <p>As properties in Patna age, the likelihood of remaining non-renovated shifts. This distribution highlights the remaining older inventory that presents potential investment opportunities in key localities.</p>
+        <img src="{{ url_for('static', filename='images/scenario3_age_renovation_pie.png') }}" class="chart-img" style="max-width: 800px;">
+    </div>
+
+</div>
+{% endblock %}
